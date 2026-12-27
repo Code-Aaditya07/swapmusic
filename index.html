@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwapMusic</title>
+<meta name="description" content="Change the song in a finished edit without moving a cut. Your files never leave your computer.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="start">
+<canvas id="ambient" width="24" height="24" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">SwapMusic</a>
+  <button id="again" class="second" hidden>New swap</button>
+</header>
+<main>
+  <section id="start">
+    <h1>Change the song. <span>Keep the edit.</span></h1>
+    <p class="lead">Add a finished edit and a few songs. SwapMusic finds the part of each song that already fits your cuts, and tells you which song fits best.</p>
+    <div class="drops">
+      <label class="drop glass" data-kind="edit"><input id="edit-file" type="file" accept="video/*"><b>Your edit</b><span id="edit-name">A finished video, up to 2 minutes</span></label>
+      <label class="drop glass" data-kind="songs"><input id="song-files" type="file" accept="audio/*" multiple><b>New songs</b><span id="song-names">One or more, MP3 or WAV</span></label>
+    </div>
+    <div class="go"><button id="demo" class="main">Try the demo edit</button><span>Your files stay on this computer.</span></div>
+    <p id="error" role="alert"></p>
+  </section>
+
+  <section id="reading" aria-live="polite">
+    <div class="glass box"><h2 id="reading-title">Finding every cut</h2><div class="bar"><i id="progress"></i></div><p id="reading-note">Your video is not changed.</p></div>
+  </section>
+
+  <section id="result">
+    <div class="stage">
+      <div class="clip"><video id="video" playsinline></video>
+        <div class="dock glass"><button id="play" class="main">Play</button><time id="clock">0.0 s</time></div></div>
+      <div class="modes glass" role="group" aria-label="Which song to hear">
+        <button data-mode="old" aria-pressed="false">Old song</button><button data-mode="new" aria-pressed="true">New song</button>
+      </div>
+      <label class="voice">Keep the edit's own sound<input id="voice" type="range" min="0" max="100" value="0"></label>
+    </div>
+    <div class="report">
+      <div class="glass panel">
+        <div class="verdict"><p class="big"><b id="hits">0</b> <span id="of"></span></p><p id="summary"></p></div>
+        <div id="line" role="slider" tabindex="0" aria-label="Position in the edit" aria-valuemin="0">
+          <div id="strip"></div><canvas id="graph"></canvas><i id="head"></i>
+        </div>
+        <div class="scale"><span>0 s</span><span class="key"><span><i class="k-hit"></i>Cut on a beat</span><span><i class="k-miss"></i>Cut between beats</span></span><span id="end"></span></div>
+        <div class="actions"><button id="save" class="main">Save video</button><button id="spot" class="second">Try another part of the song</button><span id="status" role="status"></span></div>
+      </div>
+      <div class="glass panel">
+        <div class="row"><h2>Which song fits best</h2><label class="second add"><input id="more-songs" type="file" accept="audio/*" multiple>Add songs</label></div>
+        <ol id="songs"></ol>
+        <p class="note">A cut counts when a clear beat lands within 0.05 seconds of it. Songs may play up to 4% faster or slower, which also shifts their pitch slightly.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
