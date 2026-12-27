@@ -1,10 +1,16 @@
 # SwapMusic
 
-**Change the song. Keep the edit.**
+**Change the song. Keep the edit.** Made for the Campus & Community theme.
 
-You finish an edit, then the song has to change: the client wants another one, or the platform mutes yours. Now no cut lands on the beat, and the usual fix is to edit it all again.
+## The problem
 
-SwapMusic turns the problem around. It leaves your video alone and finds the part of the new song that already fits your cuts. Add several songs and it tells you which one fits best.
+Campus life runs on short videos: fest teasers, aftermovies, club recruitment reels, sports days, blood donation drives. They are often edited by one or two student volunteers, late at night, for free.
+
+Then the song has to change. The organisers want another one, or the platform mutes the one you used. Now no cut lands on the beat, and the usual fix is to edit it all again.
+
+## The solution
+
+SwapMusic leaves your video alone and finds the part of the new song that already fits your cuts. Add several songs and it tells you which one fits best.
 
 **[Try it](https://code-aaditya07.github.io/swapmusic/)**. Press "Try the demo edit" to see it work in a few seconds.
 
@@ -18,7 +24,8 @@ SwapMusic turns the problem around. It leaves your video alone and finds the par
 - **Compares songs** and puts the best fit first
 - **Shows the proof**: every cut, drawn against the song, marked on a beat or between beats
 - **Saves the video** in about a second, with the picture copied exactly as it was
-- **Keeps your files private**: nothing is uploaded, and there is no account
+- **Keeps footage of students private**: nothing is uploaded, and there is no account
+- **Needs no editing software**: it runs in the browser, so anyone in the club can do it
 
 In the demo, laying the best song under the video from its beginning lands 0 of 18 cuts on a beat. SwapMusic lands 18 of 18.
 

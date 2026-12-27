@@ -97,7 +97,7 @@ async function begin() {
   } catch (e) {
     S.file = null;
     S.songFiles = [];
-    $('edit-name').textContent = 'A finished video, up to 2 minutes';
+    $('edit-name').textContent = 'A finished event video, up to 2 minutes';
     $('song-names').textContent = 'One or more, MP3 or WAV';
     document.querySelectorAll('.drop').forEach(d => d.classList.remove('ready'));
     show('start');
