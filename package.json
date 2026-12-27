@@ -6,6 +6,6 @@
   "private": true,
   "scripts": {
     "start": "node tools/serve.js",
-    "test": "node --test test/fit.test.js"
+    "test": "node --test test/fit.test.js test/swap.test.js"
   }
 }

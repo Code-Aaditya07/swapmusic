@@ -22,6 +22,12 @@ SwapMusic leaves your video alone and finds the part of the new song that alread
 - **Hears every beat** in each song
 - **Fits the song to the edit** by choosing where it starts, and playing it up to 4% faster or slower
 - **Compares songs** and puts the best fit first
+- **Assesses the video for music**: its own beat, its pace, its busiest moment, the tempo of song to look for, and which cuts miss
+- **Swaps three ways**:
+  - *Whole edit*: no cut moves, only the song is fitted
+  - *Shot beats*: every shot keeps the number of beats it had
+  - *Length*: cuts move to their nearest beat and the video stays as long as it was
+- **Tells your campus**: turns a moment of the video into an event poster, and writes a message to paste into class and club groups
 - **Shows the proof**: every cut, drawn against the song, marked on a beat or between beats
 - **Saves the video** in about a second, with the picture copied exactly as it was
 - **Keeps footage of students private**: nothing is uploaded, and there is no account
@@ -34,7 +40,7 @@ In the demo, laying the best song under the video from its beginning lands 0 of 
 1. **Cuts.** It compares small pictures of the video taken every tenth of a second. A cut is a jump that towers over the moments around it. Each one is then narrowed down to its frame.
 2. **Beats.** It breaks the song into frequencies and looks for sudden rises in energy, which are drums and new notes.
 3. **Fit.** It tries every starting point in the song, a hundredth of a second apart, at 17 speeds, and scores how many cuts meet a strong beat. Close calls go to the part whose loud moments match the busy moments of the video.
-4. **Save.** It builds a new MP4 with the original picture data and the new soundtrack side by side. The picture is never compressed again.
+4. **Save.** It builds a new MP4 with the original picture data and the new soundtrack side by side. The picture is never compressed again. When cuts move, only the time each picture is shown changes.
 
 There is no AI model running inside the app. Every number comes from a measurement you can check.
 
@@ -63,10 +69,13 @@ Then open http://localhost:4190.
 | --- | --- |
 | `src/cuts.js`, `src/read-edit.js` | Find the cuts in a video |
 | `src/fit.js` | Hear the beats and fit the song |
+| `src/assess.js` | Work out what the video needs from a song |
+| `src/retime.js` | The three ways to swap |
+| `src/poster.js` | The event poster and message |
 | `src/swap-sound.js`, `src/save-edit.js` | Save the finished video |
 | `src/app.js`, `src/ambient.js` | The screen and player |
 | `tools/make_samples.py` | Makes the demo edit and songs from scratch |
-| `test/fit.test.js` | Tests for the cut finder and the fitting |
+| `test/` | Tests for the cut finder, the fitting and the swapping |
 
 ## Credits
 

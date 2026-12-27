@@ -7,8 +7,8 @@ const TYPES = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/web
 const LATE = 0.02;
 
 /** place: { start, speed } in the song. voice: how loud the edit's own sound stays, 0 to 1. */
-export async function saveEdit(file, url, song, place, voice, duration, onProgress = () => {}) {
-  try { return { blob: await swapSound(file, song, place, voice, duration), ext: 'mp4', exact: true }; } catch { /* record it instead */ }
+export async function saveEdit(file, url, song, place, voice, duration, move, onProgress = () => {}) {
+  try { return { blob: await swapSound(file, song, place, voice, duration, move), ext: 'mp4', exact: true }; } catch (e) { if (move) throw new Error('needs-mp4'); /* otherwise record it instead */ }
   return record(url, song, place, voice, onProgress);
 }
 

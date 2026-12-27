@@ -110,8 +110,51 @@ async function mix(bytes, song, place, voice, duration) {
   return o.startRendering();
 }
 
+/* Moving cuts without touching the pictures: only the time each one is shown changes. */
+
+const tableOf = (b, x, n) => { const v = new DataView(b.buffer, b.byteOffset + x.body + 8, x.end - x.body - 8); return Array.from({ length: n }, (_, i) => [v.getUint32(i * 8), v.getInt32(i * 8 + 4)]); };
+const spread = rows => rows.flatMap(([n, v]) => new Array(n).fill(v));
+const pack = list => { const rows = []; for (const v of list) { const last = rows[rows.length - 1]; if (last && last[1] === v) last[0]++; else rows.push([1, v]); } return join([u32(rows.length), ...rows.map(([n, v]) => [...u32(n), ...u32(v)])]); };
+const rebuild = (b, x, change) => (change[x.type] ? change[x.type](x) : ['trak', 'mdia', 'minf', 'stbl', 'edts'].includes(x.type) ? box(x.type, ...[...boxes(b, x.body, x.end)].map(k => rebuild(b, k, change))) : b.slice(x.at, x.end));
+function withLength(b, x, at0, at1, value) {
+  const out = b.slice(x.at, x.end);
+  const v = new DataView(out.buffer);
+  if (out[8] === 1) v.setBigUint64(at1, BigInt(value)); else v.setUint32(at0, value);
+  return out;
+}
+
+function retime(b, trak, move, duration, movieScale) {
+  const mdia = inside(b, trak, 'mdia');
+  const mdhd = inside(b, mdia, 'mdhd');
+  const stbl = inside(b, inside(b, mdia, 'minf'), 'stbl');
+  const view = new DataView(b.buffer);
+  const scale = view.getUint32(mdhd.at + (b[mdhd.body] === 1 ? 28 : 20));
+  const count = x => view.getUint32(x.body + 4);
+  const stts = inside(b, stbl, 'stts');
+  const ctts = inside(b, stbl, 'ctts');
+  const edts = inside(b, trak, 'edts');
+  const elst = edts && inside(b, edts, 'elst');
+  if (elst && count(elst) !== 1) throw new Error('not-mp4');
+  const long = elst && b[elst.body] === 1;
+  const zero = elst ? (long ? Number(view.getBigInt64(elst.body + 16)) : view.getInt32(elst.body + 12)) : 0;
+  const at = x => zero + Math.round(move((x - zero) / scale) * scale);
+  let now = 0;
+  const steps = spread(tableOf(b, stts, count(stts)));
+  const decode = steps.map(s => { const t = now; now += s; return t; });
+  const shown = ctts ? spread(tableOf(b, ctts, count(ctts))).map((o, i) => decode[i] + o) : decode;
+  const decode2 = [...decode, now].map(at);
+  const change = {
+    tkhd: x => withLength(b, x, 28, 36, Math.round(duration * movieScale)),
+    mdhd: x => withLength(b, x, 24, 32, decode2[decode2.length - 1] - decode2[0]),
+    elst: x => withLength(b, x, 16, 16, Math.round(duration * movieScale)),
+    stts: () => box('stts', zeros(4), pack(steps.map((_, i) => decode2[i + 1] - decode2[i]))),
+    ctts: () => box('ctts', zeros(4), pack(shown.map((s, i) => at(s) - decode2[i]))),
+  };
+  return rebuild(b, trak, change);
+}
+
 /** Returns a new MP4, or throws 'not-mp4' or 'unsupported' so the caller can fall back to recording. */
-export async function swapSound(file, song, place, voice, duration) {
+export async function swapSound(file, song, place, voice, duration, move = null) {
   const bytes = new Uint8Array(await file.arrayBuffer());
   const top = [...boxes(bytes)];
   const moov = top.find(b => b.type === 'moov');
@@ -136,7 +179,10 @@ export async function swapSound(file, song, place, voice, duration) {
   const scale = view.getUint32(mvhd[8] === 1 ? 28 : 20);
   const id = view.getUint32(mvhd.length - 4);
   view.setUint32(mvhd.length - 4, id + 1);
+  const long = Math.round(duration * scale);
+  if (mvhd[8] === 1) view.setBigUint64(32, BigInt(long)); else view.setUint32(24, long);
+  const film = move ? retime(bytes, picture, move, duration, scale) : bytes.slice(picture.at, picture.end);
   const data = box('mdat', ...sound.packets);
-  const index = box('moov', mvhd, bytes.slice(picture.at, picture.end), soundTrack(sound, id, kept.length + 8, scale));
+  const index = box('moov', mvhd, film, soundTrack(sound, id, kept.length + 8, scale));
   return new Blob([kept, data, index], { type: 'video/mp4' });
 }

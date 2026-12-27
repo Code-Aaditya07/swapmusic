@@ -101,7 +101,7 @@ function beatMap({ beats, duration }) {
   return map;
 }
 
-const STRONG = 0.35;
+export const STRONG = 0.35;
 
 /** Which moments of the edit land on a beat. Song time = start + video time * speed. */
 export function landed(moments, song, start, speed) {

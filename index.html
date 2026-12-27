@@ -42,6 +42,8 @@
     <div class="report">
       <div class="glass panel">
         <div class="verdict"><p class="big"><b id="hits">0</b> <span id="of"></span></p><p id="summary"></p></div>
+        <div class="keep"><span id="keep-name">Keep the same</span><div class="modes three" role="group" aria-labelledby="keep-name">
+          <button data-keep="whole" aria-pressed="true">Whole edit</button><button data-keep="beats" aria-pressed="false">Shot beats</button><button data-keep="length" aria-pressed="false">Length</button></div><p id="keep-note"></p></div>
         <div id="line" role="slider" tabindex="0" aria-label="Position in the edit" aria-valuemin="0">
           <div id="strip"></div><canvas id="graph"></canvas><i id="head"></i>
         </div>
@@ -49,9 +51,27 @@
         <div class="actions"><button id="save" class="main">Save video</button><button id="spot" class="second">Try another part of the song</button><span id="status" role="status"></span></div>
       </div>
       <div class="glass panel">
+        <h2>What your video needs from a song</h2>
+        <dl id="needs"></dl>
+      </div>
+      <div class="glass panel">
         <div class="row"><h2>Which song fits best</h2><label class="second add"><input id="more-songs" type="file" accept="audio/*" multiple>Add songs</label></div>
         <ol id="songs"></ol>
         <p class="note">A cut counts when a clear beat lands within 0.05 seconds of it. Songs may play up to 4% faster or slower, which also shifts their pitch slightly.</p>
+      </div>
+      <div class="glass panel">
+        <h2>Tell your campus</h2>
+        <p class="note first">Turn a moment from the video into a poster for class and club groups.</p>
+        <div class="event">
+          <form id="event">
+            <label>Event name<input id="ev-name" maxlength="60" placeholder="Spring fest" autocomplete="off"></label>
+            <label>College, club or community<input id="ev-host" maxlength="50" placeholder="Dance club" autocomplete="off"></label>
+            <label>When<input id="ev-when" maxlength="50" placeholder="10 January, 6 PM" autocomplete="off"></label>
+            <label>Where<input id="ev-where" maxlength="60" placeholder="Main auditorium" autocomplete="off"></label>
+            <div class="actions"><button id="poster-save" class="main" disabled>Save poster</button><button id="invite" type="button" class="second" disabled>Copy message</button><button id="moment" type="button" class="second">Use this moment of the video</button><span id="event-status" role="status"></span></div>
+          </form>
+          <canvas id="poster" role="img" aria-label="Poster preview"></canvas>
+        </div>
       </div>
     </div>
   </section>
