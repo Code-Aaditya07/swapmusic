@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ffd21f"/><path d="M8 12h13l-3.5-3.5M24 20H11l3.5 3.5" fill="none" stroke="#241a00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+<defs>
+<radialGradient id="r" gradientUnits="userSpaceOnUse" cx="150" cy="110" r="640"><stop stop-color="#ff2f5e"/><stop offset="1" stop-color="#ff2f5e" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" gradientUnits="userSpaceOnUse" cx="1080" cy="510" r="560"><stop stop-color="#1e54ff"/><stop offset="1" stop-color="#1e54ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="o" gradientUnits="userSpaceOnUse" cx="410" cy="1100" r="520"><stop stop-color="#ff8000"/><stop offset="1" stop-color="#ff8000" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><rect width="1080" height="1080" rx="250"/></clipPath>
+</defs>
+<g clip-path="url(#c)"><path fill="#12060f" d="M0 0h1080v1080H0z"/><path fill="url(#r)" d="M0 0h1080v1080H0z"/><path fill="url(#b)" d="M0 0h1080v1080H0z"/><path fill="url(#o)" d="M0 0h1080v1080H0z"/></g>
+<g fill="#ffd21f"><rect x="219" y="277" width="380" height="205" rx="70"/><rect x="219" y="598" width="205" height="205" rx="70"/></g>
+<g fill="#fff"><rect x="656" y="277" width="205" height="205" rx="70"/><rect x="481" y="598" width="380" height="205" rx="70"/></g>
+</svg>
